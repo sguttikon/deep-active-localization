@@ -6,11 +6,11 @@
 * CUDA Version: 11.2
 
 #### Wiki Page:
-For more details to train/test particle filter or rl agent [refer](https://github.com/suresh-guttikonda/deep-activate-localization/wiki).
+For more details to train/test particle filter or rl agent [refer](https://github.com/sguttikon/deep-active-localization/wiki).
 
 #### Installation:
-- Option1 : Installation from source [refer](https://github.com/suresh-guttikonda/deep-activate-localization#steps-to-setup-project)
-- Option2 : Installation from singularity image [refer](https://github.com/suresh-guttikonda/deep-activate-localization#steps-to-create-singularity-image-to-setup-project) Note: modifying locobot urdf can be tricky in this case.
+- Option1 : Installation from source [refer](https://github.com/sguttikon/deep-active-localization#steps-to-setup-project)
+- Option2 : Installation from singularity image [refer](https://github.com/sguttikon/deep-active-localization#steps-to-create-singularity-image-to-setup-project) Note: modifying locobot urdf can be tricky in this case.
 
 #### Useful References:
 - Install Cuda Without Root [link](https://stackoverflow.com/questions/39379792/install-cuda-without-root)
@@ -33,7 +33,7 @@ For more details to train/test particle filter or rl agent [refer](https://githu
     ```
 3. Setup iGibson2.0 environment (forked repository). For latest installation procedure always refer to official doc [link](http://svl.stanford.edu/igibson/docs/installation.html)
    ```
-      <root_folder>$ git clone --branch master https://github.com/suresh-guttikonda/iGibson.git --recursive
+      <root_folder>$ git clone --branch master https://github.com/sguttikon/iGibson.git --recursive
       <root_folder>$ cd iGibson
       <root_folder>/iGibson$ pip3 install -e .
    ```
@@ -96,19 +96,19 @@ For more details to train/test particle filter or rl agent [refer](https://githu
 9. Install TF Agents (forked repository)
    ```
       <root_folder>/iGibson$ cd ..
-      <root_folder>$ git clone --branch cvpr21_challenge_tf2.4 https://github.com/suresh-guttikonda/agents/ --recursive
+      <root_folder>$ git clone --branch cvpr21_challenge_tf2.4 https://github.com/sguttikon/agents/ --recursive
       <root_folder>$ cd agents
       <root_folder>/agents$ pip3 install -e .
    ```
 10. Get the Active Localization code + pretrained checkpoints
    ```
       <root_folder>/agents$ cd ..
-      <root_folder>$ git clone https://github.com/suresh-guttikonda/deep-activate-localization.git --recursive
+      <root_folder>$ git clone https://github.com/sguttikon/deep-active-localization.git --recursive
    ```
 11. Test pretrained particle filter + igibson environment with obstacle avoidance agent, result will be stored to test_output directory.
    ```
-      <root_folder>$ cd deep-activate-localization/src/rl_agents
-      <root_folder>/deep-activate-localization/src/rl_agents$ python -u test_pfnet.py \
+      <root_folder>$ cd deep-active-localization/src/rl_agents
+      <root_folder>/deep-active-localization/src/rl_agents$ python -u test_pfnet.py \
          --pfnet_loadpath=./pfnetwork/checkpoints/pfnet_igibson_data/report/rs_rgbd/checkpoint_28_0.065/pfnet_checkpoint \
          --obs_mode=rgb-depth \
          --custom_output rgb_obs depth_obs likelihood_map obstacle_obs \
@@ -130,8 +130,8 @@ For more details to train/test particle filter or rl agent [refer](https://githu
    ```
 12. Test pretrained SAC agent for igibson environment as follows (for global localization).
    ```
-      <root_folder>$ cd deep-activate-localization/src/rl_agents
-      <root_folder>/deep-activate-localization/src/rl_agents$ python -u test_rl_agent.py \
+      <root_folder>$ cd deep-active-localization/src/rl_agents
+      <root_folder>/deep-active-localization/src/rl_agents$ python -u test_rl_agent.py \
          --root_dir=checkpoints/train_rl_uniform_2.0_box_50 \
          --num_eval_episodes=10 \
          --use_tf_functions=False \
