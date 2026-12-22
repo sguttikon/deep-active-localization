@@ -1,4 +1,4 @@
-# deep-activate-localization
+# deep-active-localization
 
 #### Verified Setup On:
 * Operating System: Ubuntu 20.04.2 LTS
